@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Subject</title>
+    <style>
+        body { font-family: Arial; background: #f4f7f8; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+        .container { background: #fff; padding:30px 40px; border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,0.1); width:400px; }
+        h2 { text-align:center; color:#333; margin-bottom:20px; }
+        form { display:flex; flex-direction:column; }
+        input, select, textarea { padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px; font-size:14px; }
+        input:focus, select:focus, textarea:focus { border-color:#4CAF50; outline:none; }
+        button { padding:12px; background-color:#4CAF50; color:white; border:none; border-radius:5px; cursor:pointer; font-size:16px; }
+        button:hover { background-color:#45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Subject</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Update Subject</button>
+        </form>
+    </div>
+</body>
+</html>

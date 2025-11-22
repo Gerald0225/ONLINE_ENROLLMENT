@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef3f8, #dde3ed);
+        font-family: "Poppins", sans-serif;
+        padding: 40px 10px;
+        min-height: 100vh;
+    }
+
+    .page-container {
+        max-width: 1050px;
+        margin: auto;
+    }
+
+    h1 {
+        color: #203E63;
+        font-weight: 700;
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .card-box {
+        background: #ffffff;
+        border-radius: 18px;
+        border: 1px solid #d8e2ef;
+        padding: 26px;
+        box-shadow: 0 18px 30px rgba(32, 62, 99, 0.12);
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    table thead th {
+        background: #203E63;
+        color: white;
+        padding: 12px;
+        font-weight: 600;
+        border-top: none;
+    }
+
+    table tbody td {
+        padding: 12px;
+        color: #3d4e61;
+    }
+
+    table tbody tr:hover {
+        background-color: #f5f7fa;
+    }
+
+    .btn-outline-secondary {
+        border-radius: 10px;
+        padding: 9px 16px;
+        border: 1.8px solid #456183;
+        color: #203E63;
+        transition: 0.3s;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .btn-outline-secondary:hover {
+        background: #203E63;
+        color: white;
+        box-shadow: 0 5px 14px rgba(32, 62, 99, 0.25);
+    }
+</style>
+
+</head>
+<body>
+
+<div class="page-container">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1><i class="bi bi-people-fill"></i> Student List</h1>
+
+        <a href="{% url 'profile' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <div class="card-box">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Student ID</th>
+                        <th>LRN</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.student_id }}</td>
+                        <td>{{ student.lrn }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.address }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            No students found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
